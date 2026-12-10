@@ -21,17 +21,16 @@
     // 2. CẤU HÌNH LINK CHỨC NĂNG
     // ============================================================
     const LINKS = {
-      // Nhóm 1: Điểm danh & Học trực tuyến
+      // Nhóm 1: Điểm danh, Học trực tuyến & Giáo trình
       DIEM_DANH:          "https://docs.google.com/spreadsheets/d/1UPiQznRf9VlUMb1zi7ckfMkJCFvLw7dme6zTgGxV4ME/edit?usp=sharing",
       HOC_TRUC_TUYEN:     "https://meet.google.com/meet/dvv-jhur-jjh",
+      GIAO_TRINH_C:       "https://drive.google.com/file/d/1OSFxQIC9zFYifXd_ZdPaqaVUuU7K1P-e/view?usp=sharing",
 
-      // Nhóm 2: Bài tập lý thuyết, Bài tập thực hành, Nộp bài
+      // Nhóm 2: Bài tập lý thuyết, Bài tập thực hành, Nộp bài & Dữ liệu cung cấp
       BAI_TAP_LY_THUYET:  "https://hienvi.io.vn/baitapc",
       BAI_TAP_THUC_HANH:  "https://docs.google.com/document/d/15DXPGt872i3tvxULzAlP52wSTbXwBNfX/edit?usp=sharing&ouid=115356530274911342714&rtpof=true&sd=true",
       NOP_BAI:            "https://drive.google.com/drive/folders/1H2faIH8mK19JA0GUbYMYnECdsu6iZo-o?usp=sharing",
-
-      // Nhóm 3: Giáo trình Lập trình ngôn ngữ C
-      GIAO_TRINH_C:       "https://drive.google.com/file/d/1OSFxQIC9zFYifXd_ZdPaqaVUuU7K1P-e/view?usp=sharing"
+      DU_LIEU_CUNG_CAP:   "https://drive.google.com/drive/folders/1mkqjFCX2HWHfWeWL0lAtHTbDzrB5wPe9?usp=drive_link"
     };
   </script>
   <style>
@@ -89,12 +88,13 @@
       padding-left: 6%;
     }
 
-    /* 2. BỐ CỤC 3 NHÓM CHỨC NĂNG */
+    /* 2. BỐ CỤC 2 NHÓM CHỨC NĂNG */
     .dashboard {
       display: flex;
       flex-direction: column;
       gap: 20px;
       flex: 1;
+      justify-content: center;
     }
 
     .group-box {
@@ -128,21 +128,8 @@
       box-shadow: 0 10px 24px rgba(2, 107, 238, 0.16);
     }
 
-    /* Nhóm 3: Viền Xanh dương đậm (#0440B9) */
-    .group-deep {
-      border: 2px solid #0440B9;
-    }
-    .group-deep .card {
-      border: 1.5px solid rgba(4, 64, 185, 0.45);
-    }
-    .group-deep .card:hover {
-      border-color: #0440B9;
-      box-shadow: 0 10px 24px rgba(4, 64, 185, 0.16);
-    }
-
-    .grid-1 { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 
     /* Thẻ chức năng */
     .card {
@@ -153,7 +140,7 @@
       text-align: center;
       background: #ffffff;
       border-radius: 16px;
-      padding: 20px 12px 16px;
+      padding: 22px 14px 18px;
       text-decoration: none;
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
       -webkit-tap-highlight-color: transparent;
@@ -180,7 +167,8 @@
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .card:hover .icon-box { transform: scale(1.08); }
-    .icon-box img {
+    .icon-box img,
+    .icon-box svg {
       width: 100%;
       height: 100%;
       object-fit: contain;
@@ -346,7 +334,11 @@
     .m-secondary:hover { background: #cbd5e1; }
 
     /* 5. RESPONSIVE */
+    @media (max-width: 960px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 820px) {
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
       .footer-wrap {
         grid-template-columns: 1fr;
         text-align: center;
@@ -360,8 +352,7 @@
       .page-container { padding: 12px 12px 20px; gap: 16px; }
       .hero-banner { min-height: 165px; padding: 18px; border-radius: 16px; }
       .course-title { padding-left: 0; letter-spacing: 1.5px; }
-      .grid-2, .grid-3 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .grid-3 .card:nth-child(3) { grid-column: span 2; }
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .group-box { padding: 12px; border-radius: 18px; }
       .icon-box { width: 66px; height: 66px; }
       .title { font-size: 13px; }
@@ -377,11 +368,11 @@
     <h1 class="course-title" id="banner-course-title">LẬP TRÌNH CƠ BẢN</h1>
   </header>
 
-  <!-- PHẦN 2: BẢNG 6 CHỨC NĂNG CHIA 3 NHÓM -->
+  <!-- PHẦN 2: BẢNG 7 CHỨC NĂNG CHIA 2 NHÓM -->
   <main class="dashboard">
-    <!-- NHÓM 1: ĐIỂM DANH & HỌC TRỰC TUYẾN -->
+    <!-- NHÓM 1: ĐIỂM DANH, HỌC TRỰC TUYẾN & GIÁO TRÌNH -->
     <section class="group-box group-cyan">
-      <div class="grid-2">
+      <div class="grid-3">
         <a class="card" data-key="DIEM_DANH" target="_blank" rel="noopener noreferrer">
           <div class="icon-box"><img src="https://lh3.googleusercontent.com/d/195E9a-8nWAc1jzcrc2A6IgyX5y9qXw19" alt="Điểm danh"></div>
           <div class="title">ĐIỂM DANH</div>
@@ -393,12 +384,18 @@
           <div class="title">HỌC TRỰC TUYẾN</div>
           <div class="sub">Vào lớp trực tuyến</div>
         </a>
+
+        <a class="card" data-key="GIAO_TRINH_C" target="_blank" rel="noopener noreferrer">
+          <div class="icon-box"><img src="https://lh3.googleusercontent.com/d/1d8Knuixsj3fEBRkLObhms3_-8hOZQ1s0" alt="Giáo trình Lập trình ngôn ngữ C"></div>
+          <div class="title">GIÁO TRÌNH LẬP TRÌNH NGÔN NGỮ C</div>
+          <div class="sub">Bài giảng và tài liệu học tập chính thức</div>
+        </a>
       </div>
     </section>
 
-    <!-- NHÓM 2: BÀI TẬP LÝ THUYẾT, BÀI TẬP THỰC HÀNH, NỘP BÀI -->
+    <!-- NHÓM 2: BÀI TẬP LÝ THUYẾT, BÀI TẬP THỰC HÀNH, NỘP BÀI & DỮ LIỆU CUNG CẤP -->
     <section class="group-box group-primary">
-      <div class="grid-3">
+      <div class="grid-4">
         <a class="card" data-key="BAI_TAP_LY_THUYET" target="_blank" rel="noopener noreferrer">
           <div class="icon-box"><img src="https://lh3.googleusercontent.com/d/1_4sNz7EAHWe_PP7A1rmXMsnq6eZalL5b" alt="Bài tập lý thuyết"></div>
           <div class="title">BÀI TẬP LÝ THUYẾT</div>
@@ -416,16 +413,38 @@
           <div class="title">NỘP BÀI</div>
           <div class="sub">Tải lên bài làm</div>
         </a>
-      </div>
-    </section>
 
-    <!-- NHÓM 3: GIÁO TRÌNH LẬP TRÌNH NGÔN NGỮ C -->
-    <section class="group-box group-deep">
-      <div class="grid-1">
-        <a class="card" data-key="GIAO_TRINH_C" target="_blank" rel="noopener noreferrer">
-          <div class="icon-box"><img src="https://lh3.googleusercontent.com/d/1d8Knuixsj3fEBRkLObhms3_-8hOZQ1s0" alt="Giáo trình Lập trình ngôn ngữ C"></div>
-          <div class="title">GIÁO TRÌNH LẬP TRÌNH NGÔN NGỮ C</div>
-          <div class="sub">Bài giảng và tài liệu học tập chính thức</div>
+        <a class="card" data-key="DU_LIEU_CUNG_CAP" target="_blank" rel="noopener noreferrer">
+          <div class="icon-box">
+            <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="folderBack" x1="14" y1="20" x2="82" y2="78" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#0440B9"/>
+                  <stop offset="1" stop-color="#026BEE"/>
+                </linearGradient>
+                <linearGradient id="folderFront" x1="14" y1="34" x2="84" y2="82" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#47D4FA"/>
+                  <stop offset="0.55" stop-color="#11C5FB"/>
+                  <stop offset="1" stop-color="#026BEE"/>
+                </linearGradient>
+                <linearGradient id="docGrad" x1="34" y1="22" x2="64" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFFFFF"/>
+                  <stop offset="1" stop-color="#E2F4FF"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="48" cy="84" rx="30" ry="4.5" fill="#026BEE" fill-opacity="0.16"/>
+              <path d="M14 28C14 23.5817 17.5817 20 22 20H37.5C39.8 20 41.98 20.99 43.5 22.72L47 26.7H74C78.4183 26.7 82 30.2817 82 34.7V70C82 74.4183 78.4183 78 74 78H22C17.5817 78 14 74.4183 14 70V28Z" fill="url(#folderBack)"/>
+              <rect x="27" y="23" width="42" height="34" rx="5" fill="url(#docGrad)" stroke="#BAE6FD" stroke-width="1.5"/>
+              <rect x="34" y="30" width="20" height="3.2" rx="1.6" fill="#026BEE" fill-opacity="0.75"/>
+              <rect x="34" y="36.5" width="28" height="2.8" rx="1.4" fill="#11C5FB"/>
+              <path d="M12 41C12 36.5817 15.5817 33 20 33H76C80.4183 33 84 36.5817 84 41L81.5 71C81.15 75.05 77.76 78 73.7 78H22.3C18.24 78 14.85 75.05 14.5 71L12 41Z" fill="url(#folderFront)"/>
+              <path d="M20 35H76" stroke="white" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="48" cy="56" r="11" fill="#FFFFFF" fill-opacity="0.95"/>
+              <path d="M48 50V59M48 59L44.2 55.2M48 59L51.8 55.2M43 62H53" stroke="#026BEE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="title">DỮ LIỆU CUNG CẤP</div>
+          <div class="sub">Tài nguyên và dữ liệu mẫu thực hành</div>
         </a>
       </div>
     </section>
@@ -496,7 +515,7 @@
     document.getElementById('footer-lecturer').textContent = COURSE_INFO.GIANG_VIEN;
   }
 
-  // Tự động gắn 6 đường link vào các nút chức năng
+  // Tự động gắn 7 đường link vào các nút chức năng
   document.querySelectorAll('.card[data-key]').forEach(el => {
     const key = el.getAttribute('data-key');
     if (LINKS[key]) el.href = LINKS[key];
